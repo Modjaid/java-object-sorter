@@ -1,0 +1,20 @@
+# Java
+*.class
+/out/
+/bin/
+/target/
+/build/
+/.gradle/
+
+# IDE
+/.idea/
+*.iml
+/.vscode/
+/.settings/
+/.classpath
+/.project
+
+# System
+.DS_Store
+Thumbs.db
+Desktop.ini
