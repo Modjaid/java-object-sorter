@@ -51,12 +51,12 @@ public final class Car implements Comparable<Car> {
             this.model = Objects.requireNonNull(model, "model");
         }
 
-        public Builder power(int power) {
+        public Builder setPower(int power) {
             this.power = power;
             return this;
         }
 
-        public Builder yearOfProduction(int yearOfProduction) {
+        public Builder setYearOfProduction(int yearOfProduction) {
             this.yearOfProduction = yearOfProduction;
             return this;
         }
