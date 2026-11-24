@@ -30,7 +30,7 @@ public class CarParser implements Parser<Car> {
         int year = Integer.parseInt(data[2].trim());
 
         validatePower(power);
-        /validateYear(year);
+        validateYear(year);
 
         return new Car.Builder(model)
                 .setPower(power)
@@ -60,7 +60,6 @@ public class CarParser implements Parser<Car> {
         }
     }
 
-    // Проверка года выпуска
     private void validateYear(int year) {
         if (year < 1900 || year > 2026) {
             throw new IllegalArgumentException(
