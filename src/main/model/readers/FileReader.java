@@ -5,7 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public class CarReader implements Reader {
+public class FileReader implements Reader {
 
     @Override
     public List<String> readFromFile(String filePath) throws IOException {
