@@ -3,15 +3,8 @@ package main.model.parsers;
 import main.model.objects.Car;
 
 import java.util.List;
-import java.util.Scanner;
 
 public class CarParser implements Parser<Car> {
-
-    private final Scanner scanner;
-
-    public CarParser(Scanner scanner) {
-        this.scanner = scanner;
-    }
 
     @Override
     public Car parseLine(String line) {
@@ -35,9 +28,9 @@ public class CarParser implements Parser<Car> {
 
         int power = Integer.parseInt(data[1].trim());
         int year = Integer.parseInt(data[2].trim());
-// Валидаторы необязательных полей
-        // validatePower(power);
-        // validateYear(year);
+
+        validatePower(power);
+        /validateYear(year);
 
         return new Car.Builder(model)
                 .setPower(power)
@@ -58,5 +51,21 @@ public class CarParser implements Parser<Car> {
                 })
                 .filter(car -> car != null)
                 .toList();
+    }
+    private void validatePower(int power) {
+        if (power <= 0) {
+            throw new IllegalArgumentException(
+                    "Мощность должна быть больше 0!"
+            );
+        }
+    }
+
+    // Проверка года выпуска
+    private void validateYear(int year) {
+        if (year < 1900 || year > 2026) {
+            throw new IllegalArgumentException(
+                    "Недействительный год производства!"
+            );
+        }
     }
 }
