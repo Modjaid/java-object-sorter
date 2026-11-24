@@ -1,4 +1,10 @@
 package main.model.parsers;
 
-public interface Parser {
+import java.util.List;
+
+public interface Parser<T> {
+
+    T parseLine(String line);
+    List<T> parseLinesFrom(List<String> lines);
+
 }
