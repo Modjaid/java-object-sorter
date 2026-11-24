@@ -12,11 +12,11 @@ public class CarParser implements Parser<Car> {
             throw new IllegalArgumentException("Строка пустая");
         }
 
-        String[] data = line.split(";", -1);
+        String[] data = line.split(",", -1);
 
         if (data.length != 3) {
             throw new IllegalArgumentException(
-                    "Неверный формат данных/ Пример: model;power;year"
+                    "Неверный формат данных/ Пример: model,power,year"
             );
         }
 
