@@ -1,8 +1,11 @@
 package main.model.objects;
 
+import java.util.Comparator;
 import java.util.Objects;
 
 public final class Barrel implements Comparable<Barrel> {
+    private static final Comparator<String> MATERIAL_ORDER = Comparator.nullsFirst(Comparator.naturalOrder());
+
     private final double volume;
     private final String storedMaterial;
     private final String materialMadeOf;
@@ -27,14 +30,28 @@ public final class Barrel implements Comparable<Barrel> {
 
     @Override
     public int compareTo(Barrel other) {
-        //позже реализую
-        return 0;
+        int byVolume = Double.compare(volume, other.volume);
+        if (byVolume != 0) {
+            return byVolume;
+        }
+
+        int byStoredMaterial = MATERIAL_ORDER.compare(storedMaterial, other.storedMaterial);
+        if (byStoredMaterial != 0) {
+            return byStoredMaterial;
+        }
+
+        return MATERIAL_ORDER.compare(materialMadeOf, other.materialMadeOf);
     }
 
     @Override
     public boolean equals(Object other) {
-        //позже реализую
-        return false;
+        if (!(other instanceof Barrel barrel)) {
+            return false;
+        }
+
+        return Double.compare(volume, barrel.volume) == 0
+                && Objects.equals(storedMaterial, barrel.storedMaterial)
+                && Objects.equals(materialMadeOf, barrel.materialMadeOf);
     }
 
     @Override

@@ -27,14 +27,28 @@ public final class Car implements Comparable<Car> {
 
     @Override
     public int compareTo(Car other) {
-        //позже реализую
-        return 0;
+        int byModel = model.compareTo(other.model);
+        if (byModel != 0) {
+            return byModel;
+        }
+
+        int byPower = Integer.compare(power, other.power);
+        if (byPower != 0) {
+            return byPower;
+        }
+
+        return Integer.compare(yearOfProduction, other.yearOfProduction);
     }
 
     @Override
     public boolean equals(Object other) {
-        //позже реализую
-        return false;
+        if (!(other instanceof Car car)) {
+            return false;
+        }
+
+        return model.equals(car.model)
+                && power == car.power
+                && yearOfProduction == car.yearOfProduction;
     }
 
     @Override
