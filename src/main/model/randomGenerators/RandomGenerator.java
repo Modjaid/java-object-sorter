@@ -1,4 +1,7 @@
 package main.model.randomGenerators;
 
-public interface RandomGenerator {
+import java.util.List;
+
+public interface RandomGenerator<T> {
+    List<T> generateRandomList(int size);
 }
