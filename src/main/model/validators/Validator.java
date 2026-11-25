@@ -4,7 +4,9 @@ import main.model.results.ValidationResult;
 
 import java.util.List;
 
-public interface Validator {
-    ValidationResult validate(String line);
-    ValidationResult validateFrom(List<String> list);
-}
+    public interface Validator {
+
+        ValidationResult validateLine(String line);
+        ValidationResult validateList(List<String> list);
+
+    }
