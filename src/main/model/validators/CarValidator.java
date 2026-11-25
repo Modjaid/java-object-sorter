@@ -22,9 +22,11 @@ public class CarValidator implements Validator {
             result.addError("Неверный формат?! Формат: model;power;year");
             return result;
         }
+
         if (data[0].isBlank()) {
             result.addError("Модель не содержит значения");
         }
+
         if (!data[1].isBlank()) {
             try {
                 int power = Integer.parseInt(data[1].trim());
@@ -32,11 +34,11 @@ public class CarValidator implements Validator {
                 if (power < 0) {
                     result.addError("Мощность не можеть быть < 0");
                 }
-
             } catch (NumberFormatException e) {
                 result.addError("Мощность должна быть числовой");
             }
         }
+
         if (!data[2].isBlank()) {
             try {
                 int year = Integer.parseInt(data[2].trim());
@@ -45,15 +47,12 @@ public class CarValidator implements Validator {
                         (year < 1900 || year > Year.now().getValue())) {
                     result.addError("Год за пределами диапазона: 1900 - current year");
                 }
-
             } catch (NumberFormatException e) {
                 result.addError("Год не может содержать символы. Формат: xxxx");
             }
         }
-
         return result;
     }
-
     @Override
     public ValidationResult validateList(List<String> list) {
         ValidationResult result = new ValidationResult();
