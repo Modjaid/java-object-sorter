@@ -27,14 +27,28 @@ public final class Student implements Comparable<Student> {
 
     @Override
     public int compareTo(Student other) {
-        //позже реализую
-        return 0;
+        int byRecordBookNumber = Integer.compare(recordBookNumber, other.recordBookNumber);
+        if (byRecordBookNumber != 0) {
+            return byRecordBookNumber;
+        }
+
+        int byGroupNumber = Integer.compare(groupNumber, other.groupNumber);
+        if (byGroupNumber != 0) {
+            return byGroupNumber;
+        }
+
+        return Double.compare(averageScore, other.averageScore);
     }
 
     @Override
     public boolean equals(Object other) {
-        //позже реализую
-        return false;
+        if (!(other instanceof Student student)) {
+            return false;
+        }
+
+        return recordBookNumber == student.recordBookNumber
+                && groupNumber == student.groupNumber
+                && Double.compare(averageScore, student.averageScore) == 0;
     }
 
     @Override
