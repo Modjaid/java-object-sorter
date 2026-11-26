@@ -56,6 +56,15 @@ public final class Student implements Comparable<Student> {
         return Objects.hash(recordBookNumber, groupNumber, averageScore);
     }
 
+    @Override
+    public String toString() {
+        return "Student{" +
+                "recordBookNumber=" + recordBookNumber +
+                ", groupNumber=" + groupNumber +
+                ", averageScore=" + averageScore +
+                '}';
+    }
+
     public static final class Builder {
         private final int recordBookNumber;
         private int groupNumber;

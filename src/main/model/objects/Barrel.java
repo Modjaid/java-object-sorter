@@ -59,6 +59,15 @@ public final class Barrel implements Comparable<Barrel> {
         return Objects.hash(volume, storedMaterial, materialMadeOf);
     }
 
+    @Override
+    public String toString() {
+        return "Barrel{" +
+                "volume=" + volume +
+                ", storedMaterial='" + storedMaterial + '\'' +
+                ", materialMadeOf='" + materialMadeOf + '\'' +
+                '}';
+    }
+
     public static final class Builder {
         private final double volume;
         private String storedMaterial;
