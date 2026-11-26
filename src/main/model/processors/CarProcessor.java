@@ -51,13 +51,23 @@ public class CarProcessor {
     }
 
     public void sortCars() {
-        // sort cars
+        sortCars(Car::compareTo);
     }
 
-//    processor.sortCars(Comparator.comparing(Car::getBrand));
-//    processor.sortCars(Comparator.comparingInt(Car::getPower).reversed());
-    public void sortCars(Comparator<Car> strategy) {
-        // сортируем со стратегией
+    // processor.sortCars(Comparator.comparing(Car::getBrand));
+    // processor.sortCars(Comparator.comparingInt(Car::getPower).reversed());
+    public void sortCars(Comparator<Car> comparator) {
+        List<Car> sortedCars = new ArrayList<>(cars);
+        for (int i = 1; i < sortedCars.size(); i++) {
+            Car current = sortedCars.get(i);
+            int position = i;
+            while (position > 0 && comparator.compare(sortedCars.get(position - 1), current) > 0) {
+                sortedCars.set(position, sortedCars.get(position - 1));
+                position--;
+            }
+            sortedCars.set(position, current);
+        }
+        cars = sortedCars;
     }
 
     public ValidationResult generateCars(int size) {
