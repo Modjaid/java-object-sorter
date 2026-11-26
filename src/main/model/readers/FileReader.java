@@ -1,4 +1,4 @@
-package main.readers;
+package main.model.readers;
 
 import java.io.IOException;
 import java.nio.file.Files;

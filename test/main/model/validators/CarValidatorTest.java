@@ -1,8 +1,9 @@
 //DOTO: два теста на корректный ввод и два теста на неправильный ввод
-package main.validators;
+package main.model.validators;
 
-import main.results.ValidationResult;
+import main.model.results.ValidationResult;
 import org.junit.jupiter.api.Test;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 class CarValidatorTest {
@@ -14,10 +15,6 @@ class CarValidatorTest {
         ValidationResult result = validator.validateLine("GMC;1;1901");
         assertFalse(result.hasErrors());
     }
-
-    private void assertFalse(boolean b) {
-    }
-
     //isNull необязательные поля /PASS
     @Test
     void shouldAcceptCarWithEmptyOptionalFields() {

@@ -1,18 +1,14 @@
-package main.validators;
+package main.model.validators;
 
-import main.results.ValidationResult;
-
+import main.model.results.ValidationResult;
 import java.util.List;
 
 public class BarrelValidator implements Validator {
     //проверяем 2-3 поля на цифры,пробелы,символы ?
     private boolean isValidText(String value) {
-        if (value.isBlank()) {
-            return true;
-        }
-
-        return value.matches("[\\p{L} ]+");
+        return value.isBlank() || value.matches("[\\p{L} ]+");
     }
+
     @Override
     public ValidationResult validateLine(String line) {
         ValidationResult result = new ValidationResult();
@@ -62,7 +58,6 @@ public class BarrelValidator implements Validator {
                 result.addError("Line " + (i + 1) + ": " + error);
             }
         }
-
         return result;
     }
 }

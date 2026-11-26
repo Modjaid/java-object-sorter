@@ -1,4 +1,4 @@
-package main.parsers;
+package main.model.parsers;
 
 import java.util.List;
 

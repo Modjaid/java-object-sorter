@@ -1,6 +1,6 @@
-package main.validators;
+package main.model.validators;
 
-import main.results.ValidationResult;
+import main.model.results.ValidationResult;
 
 import java.time.Year;
 import java.util.List;

@@ -1,4 +1,4 @@
-package main.objects;
+package main.model.objects;
 
 import java.util.Objects;
 

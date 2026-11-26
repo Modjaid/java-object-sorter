@@ -1,6 +1,6 @@
-package main.randomGenerators;
+package main.model.randomGenerators;
 
-import main.objects.Car;
+import main.model.objects.Car;
 
 import java.util.ArrayList;
 import java.util.List;
