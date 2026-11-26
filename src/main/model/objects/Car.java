@@ -56,6 +56,15 @@ public final class Car implements Comparable<Car> {
         return Objects.hash(model, power, yearOfProduction);
     }
 
+    @Override
+    public String toString() {
+        return "Car{" +
+                "model='" + model + '\'' +
+                ", power=" + power +
+                ", yearOfProduction=" + yearOfProduction +
+                '}';
+    }
+
     public static final class Builder {
         private final String model;
         private int power;
