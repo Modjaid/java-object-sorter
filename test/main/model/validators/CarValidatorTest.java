@@ -1,4 +1,3 @@
-//DOTO: два теста на корректный ввод и два теста на неправильный ввод
 package main.model.validators;
 
 import main.model.results.ValidationResult;
