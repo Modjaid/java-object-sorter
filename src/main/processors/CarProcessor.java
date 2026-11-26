@@ -1,10 +1,10 @@
-package main.model.processors;
+package main.processors;
 
-import main.model.objects.Car;
-import main.model.parsers.CarParser;
-import main.model.readers.FileReader;
-import main.model.results.ValidationResult;
-import main.model.validators.CarValidator;
+import main.objects.Car;
+import main.parsers.CarParser;
+import main.readers.FileReader;
+import main.results.ValidationResult;
+import main.validators.CarValidator;
 
 import java.io.IOException;
 import java.util.ArrayList;

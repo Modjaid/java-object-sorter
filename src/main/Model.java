@@ -1,7 +1,7 @@
-package main.model;
+package main;
 
-import main.model.processors.CarProcessor;
-import main.model.results.ValidationResult;
+import main.processors.CarProcessor;
+import main.results.ValidationResult;
 
 import java.util.List;
 

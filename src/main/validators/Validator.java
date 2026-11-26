@@ -1,7 +1,6 @@
-package main.model.validators;
+package main.validators;
 
-import main.model.results.ValidationResult;
-
+import main.results.ValidationResult;
 import java.util.List;
 
     public interface Validator {

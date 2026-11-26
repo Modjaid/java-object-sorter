@@ -1,4 +1,4 @@
-package main.model.randomGenerators;
+package main.randomGenerators;
 
 import java.util.List;
 

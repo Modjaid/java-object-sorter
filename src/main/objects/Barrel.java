@@ -1,4 +1,4 @@
-package main.model.objects;
+package main.objects;
 
 import java.util.Comparator;
 import java.util.Objects;

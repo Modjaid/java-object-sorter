@@ -1,4 +1,6 @@
-package main.model.objects;
+package main.objects;
+
+import main.objects.Car;
 
 public class CarTest {
     public static void main(String[] args) {

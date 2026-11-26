@@ -1,4 +1,4 @@
-package main.model.results;
+package main.results;
 
 import java.util.ArrayList;
 import java.util.List;

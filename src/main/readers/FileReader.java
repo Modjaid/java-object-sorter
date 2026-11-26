@@ -1,13 +1,12 @@
-package main.model.readers;
+package main.readers;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public class FileReader implements Reader {
+public class FileReader {
 
-    @Override
     public List<String> readFromFile(String filePath) throws IOException {
         return Files.readAllLines(Path.of(filePath));
     }
