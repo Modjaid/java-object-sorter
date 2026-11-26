@@ -26,7 +26,7 @@ public class Model {
     }
 
     public void sortCars() {
-        // carProcessor.sortCars();
+        carProcessor.sortCars();
     }
 
     public void sortCars(String sortStrategy) {
