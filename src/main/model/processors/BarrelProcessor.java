@@ -2,6 +2,7 @@ package main.model.processors;
 
 import main.model.objects.Barrel;
 import main.model.parsers.BarrelParser;
+import main.model.randomGenerators.BarrelRandomGenerator;
 import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
 import main.model.validators.BarrelValidator;
