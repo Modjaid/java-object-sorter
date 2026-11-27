@@ -2,6 +2,7 @@ package main.model.processors;
 
 import main.model.objects.Car;
 import main.model.parsers.CarParser;
+import main.model.randomGenerators.CarRandomGenerator;
 import main.model.readers.FileReader;
 import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
@@ -72,7 +73,7 @@ public class CarProcessor {
             return result;
         }
 
-        // cars = new CarGenerator.generate(size);
+        cars = new CarRandomGenerator().generateRandomList(size);
         return result;
     }
 }
