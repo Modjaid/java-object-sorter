@@ -2,6 +2,8 @@ package main.model.processors;
 
 import main.model.objects.Car;
 import main.model.parsers.CarParser;
+import main.model.randomGenerators.CarRandomGenerator;
+import main.model.readers.FileReader;
 import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
 import main.model.validators.CarValidator;
@@ -52,10 +54,6 @@ public class CarProcessor {
         return result;
     }
 
-    public List<Car> getCarsList() {
-        return List.copyOf(cars);
-    }
-
     public void sortCars() {
         sortCars(Car::compareTo);
     }
@@ -75,7 +73,7 @@ public class CarProcessor {
             return result;
         }
 
-        // cars = new CarGenerator.generate(size);
+        cars = new CarRandomGenerator().generateRandomList(size);
         return result;
     }
 }
