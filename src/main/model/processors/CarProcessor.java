@@ -4,6 +4,7 @@ import main.model.objects.Car;
 import main.model.parsers.CarParser;
 import main.model.readers.FileReader;
 import main.model.results.ValidationResult;
+import main.model.sorting.MergeSort;
 import main.model.validators.CarValidator;
 
 import java.io.IOException;
@@ -33,6 +34,8 @@ public class CarProcessor {
         List<String> lines;
         try {
             lines = reader.readFromFile(fileName);
+        // TODO: Разобрать стоит ли различать отсутствие файла и другие ошибки чтения.
+        // отдельно учитывать некорректный путь. InvalidPathException - не впадает в область IOException
         } catch (IOException e) {
             result.addError("Файл не найден");
             return result;
@@ -51,13 +54,15 @@ public class CarProcessor {
     }
 
     public void sortCars() {
-        // sort cars
+        sortCars(Car::compareTo);
     }
 
-//    processor.sortCars(Comparator.comparing(Car::getBrand));
-//    processor.sortCars(Comparator.comparingInt(Car::getPower).reversed());
-    public void sortCars(Comparator<Car> strategy) {
-        // сортируем со стратегией
+    // processor.sortCars(Comparator.comparing(Car::getBrand));
+    // processor.sortCars(Comparator.comparingInt(Car::getPower).reversed());
+    public void sortCars(Comparator<Car> comparator) {
+        List<Car> sortedCars = new ArrayList<>(cars);
+        MergeSort.sort(sortedCars, comparator);
+        cars = sortedCars;
     }
 
     public ValidationResult generateCars(int size) {
