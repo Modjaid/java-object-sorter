@@ -1,5 +1,7 @@
 package main.model.objects;
 
+import main.model.objects.Car;
+
 public class CarTest {
     public static void main(String[] args) {
         Car oneParameter = new Car.Builder(
