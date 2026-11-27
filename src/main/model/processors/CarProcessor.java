@@ -3,7 +3,6 @@ package main.model.processors;
 import main.model.objects.Car;
 import main.model.parsers.CarParser;
 import main.model.randomGenerators.CarRandomGenerator;
-import main.model.readers.FileReader;
 import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
 import main.model.validators.CarValidator;
