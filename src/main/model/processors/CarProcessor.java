@@ -53,6 +53,10 @@ public class CarProcessor {
         return result;
     }
 
+    public List<Car> getCarsList() {
+        return List.copyOf(cars);
+    }
+
     public void sortCars() {
         sortCars(Car::compareTo);
     }
