@@ -11,7 +11,7 @@ public class CarRandomGenerator implements RandomGenerator<Car> {
     private static final int DEFAULT_MIN_POWER = 50;
     private static final int DEFAULT_MAX_POWER = 500;
     private static final int DEFAULT_MIN_YEAR = 1990;
-    private static final int DEFAULT_MAX_YEAR = 2024;
+    private static final int DEFAULT_MAX_YEAR = 2026;
     private static final String[] DEFAULT_MODELS = {
             "Toyota", "BMW", "Audi", "Lada", "Kia", "Ford", "Volvo", "Skoda"
     };
