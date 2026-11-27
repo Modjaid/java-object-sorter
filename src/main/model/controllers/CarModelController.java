@@ -3,7 +3,6 @@ package main.model.controllers;
 import java.util.Comparator;
 import java.util.List;
 
-import main.model.ModelController;
 import main.model.objects.Car;
 import main.model.processors.CarProcessor;
 import main.model.results.ValidationResult;
@@ -18,7 +17,8 @@ public class CarModelController implements ModelController<Car>{
     }
 
     @Override
-    public ValidationResult addLine(String line) {
+    public ValidationResult addLine(String line) { 
+        // TODO: перенести логику в CarProcessor
         ValidationResult result = processor.importFromLines(List.of(line));
         return result;
     }
