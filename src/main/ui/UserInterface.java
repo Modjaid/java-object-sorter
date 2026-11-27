@@ -61,7 +61,7 @@ public class UserInterface {
     private void handleCarInput(String input) {
         if (input.equals("1")) {
             System.out.println("Введите имя файла: ");
-            String fileName = "src/resources/" + scanner.nextLine();
+            String fileName = scanner.nextLine();
             ValidationResult result = model.importCarsFromFile(fileName);
             printValidationResult(result);
         }
