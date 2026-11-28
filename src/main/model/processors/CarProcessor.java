@@ -3,12 +3,14 @@ package main.model.processors;
 import main.model.objects.Car;
 import main.model.parsers.CarParser;
 import main.model.randomGenerators.CarRandomGenerator;
-import main.model.readers.FileReader;
 import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
 import main.model.validators.CarValidator;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,16 +31,13 @@ public class CarProcessor {
     }
 
     public ValidationResult importFromFile(String fileName) {
-        ValidationResult result = new ValidationResult();
-
-        FileReader reader = new FileReader();
         List<String> lines;
         try {
-            lines = reader.readFromFile(fileName);
-        // TODO: Разобрать стоит ли различать отсутствие файла и другие ошибки чтения.
-        // отдельно учитывать некорректный путь. InvalidPathException - не впадает в область IOException
-        } catch (IOException e) {
-            result.addError("Файл не найден");
+            Path path = Path.of(fileName);
+            lines = Files.readAllLines(path);
+        } catch (InvalidPathException | IOException e) {
+            ValidationResult result = new ValidationResult();
+            result.addError("Ошибка при чтении файла");
             return result;
         }
 
