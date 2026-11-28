@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public final class EntityProcessor<T> {
+public final class EntityProcessor<T extends Comparable<T>> {
     private final Validator validator;
     private final Parser<T> parser;
     private final RandomGenerator<T> generator;
@@ -65,10 +65,12 @@ public final class EntityProcessor<T> {
     }
 
     public void sort() {
-        sort(null);
+        List<T> sorted = new ArrayList<>(items);
+        MergeSort.sort(sorted, Comparator.naturalOrder());
+        items = sorted;
     }
 
-    public void sort(Comparator<T> comparator) {
+    public void sort(Comparator<? super T> comparator) {
         List<T> sorted = new ArrayList<>(items);
         MergeSort.sort(sorted, comparator);
         items = sorted;
