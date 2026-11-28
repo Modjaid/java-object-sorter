@@ -3,6 +3,7 @@ package main.ui;
 import main.model.Model;
 import main.model.results.ValidationResult;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -71,13 +72,16 @@ public class UserInterface {
             printValidationResult(result);
         }
         if (input.equals("3")) {
+            String line;
+            List<String> list = new ArrayList<>();
             while (true) {
                 System.out.println("Введите строку (0 - Выход): ");
-                String line = scanner.nextLine();
+                line = scanner.nextLine();
                 if ("0".equals(line)) break;
-                ValidationResult result = model.importCarsFromLines(List.of(line));
-                printValidationResult(result);
+                list.add(line);
             }
+            ValidationResult result = model.importCarsFromLines(list);
+            printValidationResult(result);
         }
         if (input.equals("4")) {
             List<String> cars = model.getCars();
