@@ -13,6 +13,7 @@
 /.settings/
 /.classpath
 /.project
+lib/junit-platform-console-standalone-6.1.3.jar
 
 # System
 .DS_Store

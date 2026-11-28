@@ -3,6 +3,7 @@ package main.ui;
 import main.model.Model;
 import main.model.results.ValidationResult;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -55,15 +56,32 @@ public class UserInterface {
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
         System.out.println("0. Назад");
-        System.out.println();
-        System.out.print("> ");
+        System.out.print("\n> ");
     }
 
     private void handleCarInput(String input) {
+        if (input.equals("1")) {
+            System.out.println("Введите имя файла: ");
+            String fileName = scanner.nextLine();
+            ValidationResult result = model.importCarsFromFile(fileName);
+            printValidationResult(result);
+        }
         if (input.equals("2")) {
             int size = askForSize();
             ValidationResult result = model.generateCars(size);
-            handleValidationResult(result);
+            printValidationResult(result);
+        }
+        if (input.equals("3")) {
+            String line;
+            List<String> list = new ArrayList<>();
+            while (true) {
+                System.out.println("Введите строку (0 - Выход): ");
+                line = scanner.nextLine();
+                if ("0".equals(line)) break;
+                list.add(line);
+            }
+            ValidationResult result = model.importCarsFromLines(list);
+            printValidationResult(result);
         }
         if (input.equals("4")) {
             List<String> cars = model.getCars();
@@ -78,7 +96,12 @@ public class UserInterface {
         return Integer.parseInt(scanner.nextLine());
     }
 
-    private void handleValidationResult(ValidationResult result) {
-        // print errors if there are any
+    private void printValidationResult(ValidationResult result) {
+        if (result.hasErrors()) {
+            System.out.println("Ошибки: ");
+            for(String error : result.getErrors()) {
+                System.out.println(error + "; ");
+            }
+        }
     }
 }
