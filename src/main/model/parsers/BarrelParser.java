@@ -1,6 +1,6 @@
 package main.model.parsers;
 
-import main.model.objects.Barrel;
+import main.model.entities.Barrel;
 import java.util.List;
 
 public class BarrelParser implements Parser<Barrel> {

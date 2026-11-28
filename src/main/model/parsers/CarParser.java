@@ -1,6 +1,6 @@
 package main.model.parsers;
 
-import main.model.objects.Car;
+import main.model.entities.Car;
 import java.util.List;
 
 public class CarParser implements Parser<Car> {
