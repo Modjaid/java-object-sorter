@@ -19,82 +19,98 @@ public class UserInterface {
 
     public void start() {
         while (true) {
-            printMenu();
+        printMenuEntities();
             String input = scanner.nextLine();
-
-            if (input.equals("1")) {
-                startCarMenu();
+            switch (input) {
+                case "1" -> {
+                    startMenu(Entity.CAR);
+                }
+                case "2" -> {
+                    startMenu(Entity.STUDENT);
+                }
+                case "3" -> {
+                    startMenu(Entity.BARREL);
+                }
+                case "0" -> {
+                    break;
+                }
             }
-            if (input.equals("0")) {
-                break;
-            }
+            break;
         }
     }
 
-    private void startCarMenu() {
+    private void startMenu(Entity entity) {
         while (true) {
             printCarMenu();
             String input = scanner.nextLine();
-
             if (input.equals("0")) break;
-
-            handleCarInput(input);
+            handleInput(input, entity);
         }
     }
 
-    private void printMenu() {
+private void printMenuEntities() {
         System.out.println("Выберите сущность: ");
         System.out.println("1. Car");
+        System.out.println("2. Student");
+        System.out.println("3. Barrel");
         System.out.println("0. Выход");
         System.out.println();
         System.out.print("> ");
     }
 
     private void printCarMenu() {
-        System.out.println("Настройки Car: ");
+        System.out.println("Меню: ");
         System.out.println("1. Импортировать из файла");
         System.out.println("2. Сгенерировать");
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
+        System.out.println("5. Сортировка");
+        System.out.println("6. Сортировка по параментру");
         System.out.println("0. Назад");
         System.out.print("\n> ");
     }
 
-    private void handleCarInput(String input) {
-        if (input.equals("1")) {
-            System.out.println("Введите имя файла: ");
-            String fileName = scanner.nextLine();
-            ValidationResult result = model.importFromFile(fileName, Entity.CAR);
-            printValidationResult(result);
-        }
-        if (input.equals("2")) {
-            int size = askForSize();
-            ValidationResult result = model.generate(size, Entity.CAR);
-            printValidationResult(result);
-        }
-        if (input.equals("3")) {
-            String line;
-            List<String> list = new ArrayList<>();
-            while (true) {
-                System.out.println("Введите строку (0 - Выход): ");
-                line = scanner.nextLine();
-                if ("0".equals(line)) break;
-                list.add(line);
+    private void handleInput(String input, Entity entity) {
+        switch (input) {
+            case "1" -> {
+                System.out.println("Введите имя файла: ");
+                String fileName = scanner.nextLine();
+                ValidationResult result = model.importFromFile(fileName, entity);
+                printValidationResult(result);
             }
-            ValidationResult result = model.importFromLines(list, Entity.CAR);
-            printValidationResult(result);
-        }
-        if (input.equals("4")) {
-            List<String> cars = model.getItems(Entity.CAR);
-            for (String car : cars) {
-                System.out.println(car);
+            case "2" -> {
+                System.out.print("Размер списка: ");
+                int size = Integer.parseInt(scanner.nextLine());
+                ValidationResult result = model.generate(size, entity);
+                printValidationResult(result);
+            }
+            case "3" -> {
+                String line;
+                List<String> list = new ArrayList<>();
+                while (true) {
+                    System.out.println("Введите строку (0 - Выход): ");
+                    line = scanner.nextLine();
+                    if ("0".equals(line)) break;
+                    list.add(line);
+                }
+                ValidationResult result = model.importFromLines(list, entity);
+                printValidationResult(result);
+                }
+            case "4" -> {
+                List<String> list = model.getItems(entity);
+                for (String obj : list) {
+                    System.out.println(obj);
+                }
+            }
+            case "5" -> {
+                model.sort(entity);
+            }
+            case "6" -> { // TODO 
+                System.out.println("Введите по какому параметру сортировать: ");
+                String sortStrategy = scanner.nextLine();
+                model.sort(sortStrategy, entity);
             }
         }
-    }
-
-    private int askForSize() {
-        System.out.print("Размер списка: ");
-        return Integer.parseInt(scanner.nextLine());
     }
 
     private void printValidationResult(ValidationResult result) {
