@@ -1,6 +1,7 @@
 package main.ui;
 
 import main.model.Model;
+import main.model.entities.Entity;
 import main.model.results.ValidationResult;
 
 import java.util.ArrayList;
@@ -63,12 +64,12 @@ public class UserInterface {
         if (input.equals("1")) {
             System.out.println("Введите имя файла: ");
             String fileName = scanner.nextLine();
-            ValidationResult result = model.importCarsFromFile(fileName);
+            ValidationResult result = model.importFromFile(fileName, Entity.CAR);
             printValidationResult(result);
         }
         if (input.equals("2")) {
             int size = askForSize();
-            ValidationResult result = model.generateCars(size);
+            ValidationResult result = model.generate(size, Entity.CAR);
             printValidationResult(result);
         }
         if (input.equals("3")) {
@@ -80,11 +81,11 @@ public class UserInterface {
                 if ("0".equals(line)) break;
                 list.add(line);
             }
-            ValidationResult result = model.importCarsFromLines(list);
+            ValidationResult result = model.importFromLines(list, Entity.CAR);
             printValidationResult(result);
         }
         if (input.equals("4")) {
-            List<String> cars = model.getCars();
+            List<String> cars = model.getItems(Entity.CAR);
             for (String car : cars) {
                 System.out.println(car);
             }

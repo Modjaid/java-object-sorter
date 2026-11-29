@@ -1,6 +1,6 @@
 package main.model.parsers;
 
-import main.model.objects.Student;
+import main.model.entities.Student;
 import java.util.List;
 
 public class StudentParser implements Parser<Student> {

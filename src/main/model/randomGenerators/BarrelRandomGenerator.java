@@ -1,6 +1,6 @@
 package main.model.randomGenerators;
 
-import main.model.objects.Barrel;
+import main.model.entities.Barrel;
 
 import java.util.ArrayList;
 import java.util.List;

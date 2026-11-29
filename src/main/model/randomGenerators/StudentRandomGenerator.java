@@ -1,6 +1,6 @@
 package main.model.randomGenerators;
 
-import main.model.objects.Student;
+import main.model.entities.Student;
 
 import java.util.ArrayList;
 import java.util.List;

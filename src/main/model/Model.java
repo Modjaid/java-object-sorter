@@ -1,86 +1,73 @@
 package main.model;
 
-import main.model.processors.BarrelProcessor;
-import main.model.processors.CarProcessor;
-import main.model.processors.StudentProcessor;
+import main.model.entities.*;
+import main.model.parsers.*;
+import main.model.randomGenerators.*;
+import main.model.validators.*;
+import main.model.processors.EntityProcessor;
 import main.model.results.ValidationResult;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Model {
-    private final CarProcessor carProcessor = new CarProcessor();
-    private final BarrelProcessor barrelProcessor = new BarrelProcessor();
-    private final StudentProcessor studentProcessor = new StudentProcessor();
 
-    public List<String> getCars() {
-        return carProcessor.getCars();
+    private final Map<Entity, EntityProcessor<?>> processors = new HashMap<>();
+
+    public Model() {
+        processors.put(Entity.CAR, new EntityProcessor<>(
+                new CarValidator(), new CarParser(), new CarRandomGenerator()));
+        processors.put(Entity.BARREL, new EntityProcessor<>(
+                new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator()));
+        processors.put(Entity.STUDENT, new EntityProcessor<>(
+                new StudentValidator(), new StudentParser(), new StudentRandomGenerator()));
     }
 
-    public ValidationResult importCarsFromFile(String fileName) {
-        return carProcessor.importFromFile(fileName);
+    public List<Entity> getEntities() {
+        return List.of(Entity.values());
     }
 
-    public ValidationResult importCarsFromLines(List<String> lines) {
-        return carProcessor.importFromLines(lines);
+    public List<String> getItems(Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        return processor.getItemsAsStrings();
     }
 
-    public ValidationResult generateCars(int size) {
-        return carProcessor.generateCars(size);
+    public ValidationResult importFromFile(String fileName, Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        return processor.importFromFile(fileName);
     }
 
-    public void sortCars() {
-        carProcessor.sortCars();
+    public ValidationResult importFromLines(List<String> lines, Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        return processor.importFromLines(lines);
     }
 
-    public void sortCars(String sortStrategy) {
-        // carProcessor.sortCars();
+    public ValidationResult generate(int size, Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        return processor.generate(size);
     }
 
-    public List<String> getBarrels() {
-        return barrelProcessor.getBarrels();
+    public void sort(Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        processor.sort();
     }
 
-    public ValidationResult importBarrelsFromFile(String fileName) {
-        return barrelProcessor.importFromFile(fileName);
+    public void sort(String sortStrategy, Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        // processor.sort(Comparator)
     }
 
-    public ValidationResult importBarrelsFromLines(List<String> lines) {
-        return barrelProcessor.importFromLines(lines);
+    public void clear(Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        processor.clear();
     }
 
-    public ValidationResult generateBarrels(int size) {
-        return barrelProcessor.generateBarrels(size);
-    }
-
-    public void sortBarrels() {
-        barrelProcessor.sortBarrels();
-    }
-
-    public void sortBarrels(String sortStrategy) {
-        // barrelProcessor.sortBarrels(comparator);
-    }
-
-    public List<String> getStudents() {
-        return studentProcessor.getStudents();
-    }
-
-    public ValidationResult importStudentsFromFile(String fileName) {
-        return studentProcessor.importFromFile(fileName);
-    }
-
-    public ValidationResult importStudentsFromLines(List<String> lines) {
-        return studentProcessor.importFromLines(lines);
-    }
-
-    public ValidationResult generateStudents(int size) {
-        return studentProcessor.generateStudents(size);
-    }
-
-    public void sortStudents() {
-        studentProcessor.sortStudents();
-    }
-
-    public void sortStudents(String sortStrategy) {
-        // studentProcessor.sortStudents(comparator);
+    private EntityProcessor<?> getProcessor(Entity entity) {
+        EntityProcessor<?> processor = processors.get(entity);
+        if (processor == null) {
+            throw new IllegalArgumentException("No such entity");
+        }
+        return processor;
     }
 }
