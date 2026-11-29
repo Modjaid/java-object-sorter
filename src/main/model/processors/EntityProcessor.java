@@ -42,7 +42,7 @@ public final class EntityProcessor<T extends Comparable<T>> {
     public ValidationResult importFromFile(String fileName) {
         List<String> lines;
         try {
-            lines = Files.readAllLines(Path.of(fileName));
+            lines = Files.readAllLines(Path.of("src/main/resources/"+ fileName));
         } catch (InvalidPathException | IOException e) {
             ValidationResult result = new ValidationResult();
             result.addError("Ошибка при чтении файла");
