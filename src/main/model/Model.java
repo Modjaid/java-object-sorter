@@ -53,7 +53,7 @@ public class Model {
         processor.sort();
     }
 
-    public void sort(String sortStrategy, Entity entity) {
+    public void sort(int option, Entity entity) {
         EntityProcessor<?> processor = getProcessor(entity);
         // processor.sort(Comparator)
     }
@@ -61,6 +61,12 @@ public class Model {
     public void clear(Entity entity) {
         EntityProcessor<?> processor = getProcessor(entity);
         processor.clear();
+    }
+
+    // returns -1 if string is invalid
+    public int getCount(String element, Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        return processor.getCount(element);
     }
 
     private EntityProcessor<?> getProcessor(Entity entity) {

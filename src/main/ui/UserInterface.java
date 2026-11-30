@@ -108,7 +108,7 @@ private void printMenuEntities() {
             case "6" -> { // TODO 
                 System.out.println("Введите по какому параметру сортировать: ");
                 String sortStrategy = scanner.nextLine();
-                model.sort(sortStrategy, entity);
+//                model.sort(sortStrategy, entity);
             }
         }
     }

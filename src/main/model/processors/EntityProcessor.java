@@ -90,4 +90,17 @@ public final class EntityProcessor<T extends Comparable<T>> {
     public void clear() {
         items.clear();
     }
+
+    public void sort(int option) {
+
+    }
+
+    // returns -1 if string is invalid
+    public int getCount(String element) {
+        // validate string
+        // if invalid return -1
+        // create object from string
+        // return number of occurrences of the object in items
+        return 0;
+    }
 }
