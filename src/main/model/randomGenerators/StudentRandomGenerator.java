@@ -2,9 +2,9 @@ package main.model.randomGenerators;
 
 import main.model.entities.Student;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Stream;
 
 public class StudentRandomGenerator implements RandomGenerator<Student> {
 
@@ -31,16 +31,19 @@ public class StudentRandomGenerator implements RandomGenerator<Student> {
     }
 
     public StudentRandomGenerator(int minRecordBook, int maxRecordBook,
-                                  int minGroup, int maxGroup,
-                                  double minScore, double maxScore) {
+            int minGroup, int maxGroup,
+            double minScore, double maxScore) {
         if (minRecordBook > maxRecordBook) {
-            throw new IllegalArgumentException("minRecordBook > maxRecordBook");
+            throw new IllegalArgumentException("Минимальный номер зачётки (" + minRecordBook
+                    + ") не может быть больше максимального (" + maxRecordBook + ")");
         }
         if (minGroup > maxGroup) {
-            throw new IllegalArgumentException("minGroup > maxGroup");
+            throw new IllegalArgumentException("Минимальный номер группы (" + minGroup
+                    + ") не может быть больше максимального (" + maxGroup + ")");
         }
         if (minScore > maxScore) {
-            throw new IllegalArgumentException("minScore > maxScore");
+            throw new IllegalArgumentException(
+                    "Минимальный балл (" + minScore + ") не может быть больше максимального (" + maxScore + ")");
         }
         this.minRecordBook = minRecordBook;
         this.maxRecordBook = maxRecordBook;
@@ -48,6 +51,7 @@ public class StudentRandomGenerator implements RandomGenerator<Student> {
         this.maxGroup = maxGroup;
         this.minScore = minScore;
         this.maxScore = maxScore;
+
     }
 
     @Override
@@ -56,11 +60,9 @@ public class StudentRandomGenerator implements RandomGenerator<Student> {
             throw new IllegalArgumentException("Размер списка не может быть отрицательным: " + size);
         }
 
-        List<Student> students = new ArrayList<>(size);
-        for (int i = 0; i < size; i++) {
-            students.add(generateOne());
-        }
-        return students;
+        return Stream.generate(this::generateOne)
+                .limit(size)
+                .toList();
     }
 
     private Student generateOne() {
@@ -68,7 +70,6 @@ public class StudentRandomGenerator implements RandomGenerator<Student> {
 
         int recordBook = random.nextInt(minRecordBook, maxRecordBook + 1);
         int group = random.nextInt(minGroup, maxGroup + 1);
-        
         double score = minScore + (maxScore - minScore) * random.nextDouble();
         score = Math.round(score * 100.0) / 100.0;
 

@@ -2,19 +2,19 @@ package main.model.randomGenerators;
 
 import main.model.entities.Barrel;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Stream;
 
 public class BarrelRandomGenerator implements RandomGenerator<Barrel> {
 
     private static final double DEFAULT_MIN_VOLUME = 10.0;
-    private static final double DEFAULT_MAX_VOLUME = 200.0;
+    private static final double DEFAULT_MAX_VOLUME = 1000.0;
     private static final String[] DEFAULT_STORED_MATERIALS = {
-            "Water", "Gasoline", "Oil", "Wine", "Milk", "Acid"
+            "Wine", "Oil", "Water", "Beer", "Gasoline", "Milk", "Honey", "Vinegar", "Juice"
     };
     private static final String[] DEFAULT_MATERIALS_MADE_OF = {
-            "Wood", "Metal", "Plastic", "Glass", "Stainless Steel"
+            "Oak", "Steel", "Plastic", "Aluminum", "StainlessSteel", "Wood", "Ceramic", "Glass"
     };
 
     private final double minVolume;
@@ -30,13 +30,14 @@ public class BarrelRandomGenerator implements RandomGenerator<Barrel> {
     public BarrelRandomGenerator(double minVolume, double maxVolume,
             String[] storedMaterials, String[] materialsMadeOf) {
         if (minVolume > maxVolume) {
-            throw new IllegalArgumentException("minVolume > maxVolume");
+            throw new IllegalArgumentException(
+                    "Минимальный объём (" + minVolume + ") не может быть больше максимального (" + maxVolume + ")");
         }
         if (storedMaterials == null || storedMaterials.length == 0) {
-            throw new IllegalArgumentException("storedMaterials must not be empty");
+            throw new IllegalArgumentException("Список хранимых материалов не может быть пустым");
         }
         if (materialsMadeOf == null || materialsMadeOf.length == 0) {
-            throw new IllegalArgumentException("materialsMadeOf must not be empty");
+            throw new IllegalArgumentException("Список материалов бочки не может быть пустым");
         }
         this.minVolume = minVolume;
         this.maxVolume = maxVolume;
@@ -50,11 +51,9 @@ public class BarrelRandomGenerator implements RandomGenerator<Barrel> {
             throw new IllegalArgumentException("Размер списка не может быть отрицательным: " + size);
         }
 
-        List<Barrel> barrels = new ArrayList<>(size);
-        for (int i = 0; i < size; i++) {
-            barrels.add(generateOne());
-        }
-        return barrels;
+        return Stream.generate(this::generateOne)
+                .limit(size)
+                .toList();
     }
 
     private Barrel generateOne() {
