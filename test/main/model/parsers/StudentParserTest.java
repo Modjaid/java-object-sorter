@@ -1,12 +1,12 @@
 package main.model.parsers;
 
 import main.model.entities.Student;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 import java.util.List;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-class StudentParserTest {
+public class StudentParserTest {
 
     private final StudentParser parser = new StudentParser();
     @Test
