@@ -13,6 +13,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.ToDoubleFunction;
 
 public final class EntityProcessor<T extends Comparable<T>> {
     private final Validator validator;
@@ -74,6 +75,26 @@ public final class EntityProcessor<T extends Comparable<T>> {
         List<T> sorted = new ArrayList<>(items);
         MergeSort.sort(sorted, comparator);
         items = sorted;
+    }
+
+    public void sortEvenBy(ToDoubleFunction<T> field) {
+        List<T> evenItems = new ArrayList<>();
+        for (T item : items) {
+            if (field.applyAsDouble(item) % 2 == 0) {
+                evenItems.add(item);
+            }
+        }
+
+        MergeSort.sort(evenItems, Comparator.comparingDouble(field));
+
+        List<T> result = new ArrayList<>(items);
+        int nextEven = 0;
+        for (int i = 0; i < result.size(); i++) {
+            if (field.applyAsDouble(result.get(i)) % 2 == 0) {
+                result.set(i, evenItems.get(nextEven++));
+            }
+        }
+        items = result;
     }
 
     public ValidationResult generate(int size) {
