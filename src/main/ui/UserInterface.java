@@ -42,6 +42,7 @@ public class UserInterface {
     private void startMenu(Entity entity) {
         while (true) {
             printCarMenu();
+            // TODO: Обработать конец потока во всех местах чтения ввода, чтобы завершать сеанс без NoSuchElementException.
             String input = scanner.nextLine();
             if (input.equals("0")) break;
             handleInput(input, entity);
@@ -81,6 +82,7 @@ private void printMenuEntities() {
             }
             case "2" -> {
                 System.out.print("Размер списка: ");
+                // TODO: При вводе нецелого значения (например, abc) показать ошибку и повторить запрос размера.
                 int size = Integer.parseInt(scanner.nextLine());
                 ValidationResult result = model.generate(size, entity);
                 printValidationResult(result);
