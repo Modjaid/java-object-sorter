@@ -64,8 +64,10 @@ private void printMenuEntities() {
         System.out.println("2. Сгенерировать");
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
-        System.out.println("5. Сортировка");
-        System.out.println("6. Сортировка по параментру");
+        System.out.println("5. Сортировать");
+        System.out.println("6. Сортировать по параментру");
+        System.out.println("7. Сохранить текущий список в файл (добавить)");
+        System.out.println("8. Очистить список");
         System.out.println("0. Назад");
         System.out.print("\n> ");
     }
@@ -109,6 +111,13 @@ private void printMenuEntities() {
                 System.out.println("Введите по какому параметру сортировать: ");
                 String sortStrategy = scanner.nextLine();
 //                model.sort(sortStrategy, entity);
+            }
+            case "7" -> {
+                ValidationResult result = model.exportToFile(model.getItems(entity), entity);
+                printValidationResult(result);
+            }
+            case "8" -> {
+                model.clear(entity);
             }
         }
     }

@@ -6,13 +6,19 @@ import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
 import main.model.validators.Validator;
 
+import java.io.BufferedReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.lang.foreign.ValueLayout;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 public final class EntityProcessor<T extends Comparable<T>> {
     private final Validator validator;
@@ -102,5 +108,17 @@ public final class EntityProcessor<T extends Comparable<T>> {
         // create object from string
         // return number of occurrences of the object in items
         return 0;
+    }
+
+    public ValidationResult exportToFile(List<String> data) {
+        ValidationResult result = new ValidationResult();
+        Path filePath = Path.of("src/export/export.csv");
+        // TODO надо ли парсить к изначальному виду, как в файлах.cvs?
+        try {
+            Files.write(filePath, data, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            result.addError("Ошибка записи в файл: " + e.getMessage());
+        }
+        return result;
     }
 }
