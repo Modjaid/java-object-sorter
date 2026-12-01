@@ -113,7 +113,7 @@ private void printMenuEntities() {
                 String sortStrategy = scanner.nextLine();
 //                model.sort(sortStrategy, entity);
             }
-            case "7" -> model.sortEven(entity);
+            //case "7" -> model.sortEven(entity);
         }
     }
 

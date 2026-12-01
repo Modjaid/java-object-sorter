@@ -13,19 +13,17 @@ import java.util.Map;
 
 public class Model {
 
-    private final EntityProcessor<Car> carProcessor = new EntityProcessor<>(
-            new CarValidator(), new CarParser(), new CarRandomGenerator());
-    private final EntityProcessor<Barrel> barrelProcessor = new EntityProcessor<>(
-            new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator());
-    private final EntityProcessor<Student> studentProcessor = new EntityProcessor<>(
-            new StudentValidator(), new StudentParser(), new StudentRandomGenerator());
-
-    private final Map<Entity, EntityProcessor<?>> processors = new HashMap<>();
+    private final Map<Entity, EntityProcessor<?>> processors;
 
     public Model() {
-        processors.put(Entity.CAR, carProcessor);
-        processors.put(Entity.BARREL, barrelProcessor);
-        processors.put(Entity.STUDENT, studentProcessor);
+        processors = new HashMap<>();
+        processors.put(Entity.CAR, new EntityProcessor<>(
+                new CarValidator(), new CarParser(), new CarRandomGenerator(), Car::getPower));
+        processors.put(Entity.BARREL, new EntityProcessor<>(
+                new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator(), Barrel::getVolume));
+        processors.put(Entity.STUDENT, new EntityProcessor<>(
+                new StudentValidator(), new StudentParser(), new StudentRandomGenerator(),
+                Student::getRecordBookNumber));
     }
 
     public List<Entity> getEntities() {
@@ -63,11 +61,7 @@ public class Model {
     }
 
     public void sortEven(Entity entity) {
-        switch (entity) {
-            case CAR -> carProcessor.sortEvenBy(Car::getPower);
-            case BARREL -> barrelProcessor.sortEvenBy(Barrel::getVolume);
-            case STUDENT -> studentProcessor.sortEvenBy(Student::getRecordBookNumber);
-        }
+        getProcessor(entity).sortEven();
     }
 
     public void clear(Entity entity) {

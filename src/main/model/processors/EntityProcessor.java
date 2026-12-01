@@ -19,15 +19,18 @@ public final class EntityProcessor<T extends Comparable<T>> {
     private final Validator validator;
     private final Parser<T> parser;
     private final RandomGenerator<T> generator;
+    private final ToDoubleFunction<T> evenSortField;
 
     private List<T> items = new ArrayList<>();
 
     public EntityProcessor(Validator validator,
                            Parser<T> parser,
-                           RandomGenerator<T> generator) {
+                           RandomGenerator<T> generator,
+                           ToDoubleFunction<T> evenSortField) {
         this.validator = validator;
         this.parser = parser;
         this.generator = generator;
+        this.evenSortField = evenSortField;
     }
 
     public ValidationResult importFromLines(List<String> lines) {
@@ -77,20 +80,20 @@ public final class EntityProcessor<T extends Comparable<T>> {
         items = sorted;
     }
 
-    public void sortEvenBy(ToDoubleFunction<T> field) {
+    public void sortEven() {
         List<T> evenItems = new ArrayList<>();
         for (T item : items) {
-            if (field.applyAsDouble(item) % 2 == 0) {
+            if (evenSortField.applyAsDouble(item) % 2 == 0) {
                 evenItems.add(item);
             }
         }
 
-        MergeSort.sort(evenItems, Comparator.comparingDouble(field));
+        MergeSort.sort(evenItems, Comparator.comparingDouble(evenSortField));
 
         List<T> result = new ArrayList<>(items);
         int nextEven = 0;
         for (int i = 0; i < result.size(); i++) {
-            if (field.applyAsDouble(result.get(i)) % 2 == 0) {
+            if (evenSortField.applyAsDouble(result.get(i)) % 2 == 0) {
                 result.set(i, evenItems.get(nextEven++));
             }
         }
