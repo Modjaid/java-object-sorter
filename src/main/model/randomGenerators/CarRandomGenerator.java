@@ -2,9 +2,9 @@ package main.model.randomGenerators;
 
 import main.model.entities.Car;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Stream;
 
 public class CarRandomGenerator implements RandomGenerator<Car> {
 
@@ -13,7 +13,7 @@ public class CarRandomGenerator implements RandomGenerator<Car> {
     private static final int DEFAULT_MIN_YEAR = 1990;
     private static final int DEFAULT_MAX_YEAR = 2026;
     private static final String[] DEFAULT_MODELS = {
-            "Toyota", "BMW", "Audi", "Lada", "Kia", "Ford", "Volvo", "Skoda"
+            "Lada", "Toyota", "BMW", "Audi", "Kia", "Volkswagen", "Hyundai", "Ford", "Renault"
     };
 
     private final int minPower;
@@ -29,16 +29,18 @@ public class CarRandomGenerator implements RandomGenerator<Car> {
     }
 
     public CarRandomGenerator(int minPower, int maxPower,
-                              int minYear, int maxYear,
-                              String[] models) {
+            int minYear, int maxYear,
+            String[] models) {
         if (minPower > maxPower) {
-            throw new IllegalArgumentException("minPower > maxPower");
+            throw new IllegalArgumentException(
+                    "Минимальная мощность (" + minPower + ") не может быть больше максимальной (" + maxPower + ")");
         }
         if (minYear > maxYear) {
-            throw new IllegalArgumentException("minYear > maxYear");
+            throw new IllegalArgumentException(
+                    "Минимальный год (" + minYear + ") не может быть больше максимального (" + maxYear + ")");
         }
         if (models == null || models.length == 0) {
-            throw new IllegalArgumentException("models must not be empty");
+            throw new IllegalArgumentException("Список моделей не может быть пустым");
         }
         this.minPower = minPower;
         this.maxPower = maxPower;
@@ -53,11 +55,9 @@ public class CarRandomGenerator implements RandomGenerator<Car> {
             throw new IllegalArgumentException("Размер списка не может быть отрицательным: " + size);
         }
 
-        List<Car> cars = new ArrayList<>(size);
-        for (int i = 0; i < size; i++) {
-            cars.add(generateOne());
-        }
-        return cars;
+        return Stream.generate(this::generateOne)
+                .limit(size)
+                .toList();
     }
 
     private Car generateOne() {
