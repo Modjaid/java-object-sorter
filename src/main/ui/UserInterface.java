@@ -66,6 +66,7 @@ private void printMenuEntities() {
         System.out.println("4. Распечатать текущий список");
         System.out.println("5. Сортировка");
         System.out.println("6. Сортировка по параментру");
+        System.out.println("7. Сортировка по чётным значениям");
         System.out.println("0. Назад");
         System.out.print("\n> ");
     }
@@ -110,6 +111,7 @@ private void printMenuEntities() {
                 String sortStrategy = scanner.nextLine();
 //                model.sort(sortStrategy, entity);
             }
+            case "7" -> model.sortEven(entity);
         }
     }
 
