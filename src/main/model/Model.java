@@ -13,15 +13,19 @@ import java.util.Map;
 
 public class Model {
 
+    private final EntityProcessor<Car> carProcessor = new EntityProcessor<>(
+            new CarValidator(), new CarParser(), new CarRandomGenerator());
+    private final EntityProcessor<Barrel> barrelProcessor = new EntityProcessor<>(
+            new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator());
+    private final EntityProcessor<Student> studentProcessor = new EntityProcessor<>(
+            new StudentValidator(), new StudentParser(), new StudentRandomGenerator());
+
     private final Map<Entity, EntityProcessor<?>> processors = new HashMap<>();
 
     public Model() {
-        processors.put(Entity.CAR, new EntityProcessor<>(
-                new CarValidator(), new CarParser(), new CarRandomGenerator()));
-        processors.put(Entity.BARREL, new EntityProcessor<>(
-                new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator()));
-        processors.put(Entity.STUDENT, new EntityProcessor<>(
-                new StudentValidator(), new StudentParser(), new StudentRandomGenerator()));
+        processors.put(Entity.CAR, carProcessor);
+        processors.put(Entity.BARREL, barrelProcessor);
+        processors.put(Entity.STUDENT, studentProcessor);
     }
 
     public List<Entity> getEntities() {
@@ -56,6 +60,14 @@ public class Model {
     public void sort(int option, Entity entity) {
         EntityProcessor<?> processor = getProcessor(entity);
         // processor.sort(Comparator)
+    }
+
+    public void sortEven(Entity entity) {
+        switch (entity) {
+            case CAR -> carProcessor.sortEvenBy(Car::getPower);
+            case BARREL -> barrelProcessor.sortEvenBy(Barrel::getVolume);
+            case STUDENT -> studentProcessor.sortEvenBy(Student::getRecordBookNumber);
+        }
     }
 
     public void clear(Entity entity) {
