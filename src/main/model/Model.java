@@ -13,15 +13,17 @@ import java.util.Map;
 
 public class Model {
 
-    private final Map<Entity, EntityProcessor<?>> processors = new HashMap<>();
+    private final Map<Entity, EntityProcessor<?>> processors;
 
     public Model() {
+        processors = new HashMap<>();
         processors.put(Entity.CAR, new EntityProcessor<>(
-                new CarValidator(), new CarParser(), new CarRandomGenerator()));
+                new CarValidator(), new CarParser(), new CarRandomGenerator(), Car::getPower));
         processors.put(Entity.BARREL, new EntityProcessor<>(
-                new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator()));
+                new BarrelValidator(), new BarrelParser(), new BarrelRandomGenerator(), Barrel::getVolume));
         processors.put(Entity.STUDENT, new EntityProcessor<>(
-                new StudentValidator(), new StudentParser(), new StudentRandomGenerator()));
+                new StudentValidator(), new StudentParser(), new StudentRandomGenerator(),
+                Student::getRecordBookNumber));
     }
 
     public List<Entity> getEntities() {
@@ -56,6 +58,10 @@ public class Model {
     public void sort(int option, Entity entity) {
         EntityProcessor<?> processor = getProcessor(entity);
         // processor.sort(Comparator)
+    }
+
+    public void sortEven(Entity entity) {
+        getProcessor(entity).sortEven();
     }
 
     public void clear(Entity entity) {
