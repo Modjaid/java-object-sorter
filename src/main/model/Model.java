@@ -64,7 +64,7 @@ public class Model {
     }
 
     // returns -1 if string is invalid
-    public int getCount(String element, Entity entity) {
+    public long getCount(String element, Entity entity) {
         EntityProcessor<?> processor = getProcessor(entity);
         return processor.getCount(element);
     }

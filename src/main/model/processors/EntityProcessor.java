@@ -96,11 +96,15 @@ public final class EntityProcessor<T extends Comparable<T>> {
     }
 
     // returns -1 if string is invalid
-    public int getCount(String element) {
+    public long getCount(String element) {
         // validate string
-        // if invalid return -1
-        // create object from string
-        // return number of occurrences of the object in items
-        return 0;
+        ValidationResult result = validator.validateLine(element);
+        if (result.hasErrors()) {
+        return -1;
+        }
+        T object = parser.parseLine(element);
+        return items.parallelStream()
+                .filter(item -> item.equals(object))
+                .count();
     }
 }
