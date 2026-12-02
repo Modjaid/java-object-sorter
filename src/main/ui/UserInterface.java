@@ -33,7 +33,7 @@ public class UserInterface {
                 }
                 case "0" -> {
                     scanner.close();
-                    break;
+                    return;
                 }
             }
 
