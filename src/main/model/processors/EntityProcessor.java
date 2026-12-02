@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -54,6 +55,18 @@ public final class EntityProcessor<T extends Comparable<T>> {
         }
 
         return importFromLines(lines);
+    }
+
+    public ValidationResult exportToFile(List<String> data) {
+        ValidationResult result = new ValidationResult();
+        Path filePath = Path.of("src/export/export.csv");
+        // TODO надо ли парсить к изначальному виду, как в файлах.cvs?
+        try {
+            Files.write(filePath, data, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            result.addError("Ошибка записи в файл: " + e.getMessage());
+        }
+        return result;
     }
 
     public List<String> getItemsAsStrings() {
