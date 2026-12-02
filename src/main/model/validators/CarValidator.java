@@ -53,6 +53,7 @@ public class CarValidator implements Validator {
         }
         return result;
     }
+
     @Override
     public ValidationResult validateList(List<String> list) {
         ValidationResult result = new ValidationResult();

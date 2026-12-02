@@ -60,7 +60,6 @@ public final class EntityProcessor<T extends Comparable<T>> {
     public ValidationResult exportToFile(List<String> data) {
         ValidationResult result = new ValidationResult();
         Path filePath = Path.of("src/export/export.csv");
-        // TODO надо ли парсить к изначальному виду, как в файлах.cvs?
         try {
             Files.write(filePath, data, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
@@ -77,19 +76,9 @@ public final class EntityProcessor<T extends Comparable<T>> {
         return result;
     }
 
-    public List<T> getItems() {
-        return List.copyOf(items);
-    }
-
     public void sort() {
         List<T> sorted = new ArrayList<>(items);
         MergeSort.sort(sorted, Comparator.naturalOrder());
-        items = sorted;
-    }
-
-    public void sort(Comparator<? super T> comparator) {
-        List<T> sorted = new ArrayList<>(items);
-        MergeSort.sort(sorted, comparator);
         items = sorted;
     }
 
@@ -128,16 +117,10 @@ public final class EntityProcessor<T extends Comparable<T>> {
         items.clear();
     }
 
-    public void sort(int option) {
-
-    }
-
-    // returns -1 if string is invalid
     public long getCount(String element) {
-        // validate string
         ValidationResult result = validator.validateLine(element);
         if (result.hasErrors()) {
-        return -1;
+            return -1;
         }
         T object = parser.parseLine(element);
         return items.parallelStream()
