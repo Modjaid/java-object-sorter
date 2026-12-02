@@ -1,6 +1,0 @@
-Car{model='BMW', power=164, yearOfProduction=2001}
-Car{model='Ford', power=468, yearOfProduction=1992}
-Car{model='Audi', power=67, yearOfProduction=1993}
-Car{model='Renault', power=115, yearOfProduction=2019}
-Car{model='BMW', power=104, yearOfProduction=2011}
-Car{model='Volkswagen', power=156, yearOfProduction=1995}
