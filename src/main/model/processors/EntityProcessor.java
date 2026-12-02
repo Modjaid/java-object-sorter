@@ -134,9 +134,9 @@ public final class EntityProcessor<T extends Comparable<T>> {
 
     // returns -1 if string is invalid
     public long getCount(String element) {
-        // validate string
         ValidationResult result = validator.validateLine(element);
         if (result.hasErrors()) {
+            result.getErrors().forEach(System.out::println);
         return -1;
         }
         T object = parser.parseLine(element);
