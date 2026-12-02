@@ -108,7 +108,7 @@ private void printMenuEntities() {
                 if (!scanner.hasNextLine()) break;
                 String line = scanner.nextLine();
                 long result = model.getCount(line, entity);
-                System.out.println("Встречается " + result + " раз");
+                handleGetCountResult(result);
             }
             case "7" -> model.sortEven(entity);
             case "8" -> {
@@ -138,5 +138,14 @@ private void printMenuEntities() {
                 System.out.println("Ошбика: " + line + " - не целое число. Попробуйте снова.");
             }
         }
+    }
+
+    private void handleGetCountResult(long result) {
+        if (result == -1) {
+            System.out.println("Неверный формат");
+            return;
+        }
+
+        System.out.println("Встречается " + result + " раз");
     }
 }
