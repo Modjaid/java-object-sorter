@@ -82,4 +82,9 @@ public class Model {
         }
         return processor;
     }
+
+    public ValidationResult exportToFile(List<String> data, Entity entity) {
+        EntityProcessor<?> processor = getProcessor(entity);
+        return processor.exportToFile(data);
+    }
 }

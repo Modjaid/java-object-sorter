@@ -65,9 +65,11 @@ private void printMenuEntities() {
         System.out.println("2. Сгенерировать");
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
-        System.out.println("5. Сортировка");
-        System.out.println("6. Сортировка по параментру");
-        System.out.println("7. Сортировка по чётным значениям");
+        System.out.println("5. Сортировать");
+        System.out.println("6. Сортировать по параментру");
+        System.out.println("7. Сортировать по чётным значениям");
+        System.out.println("8. Сохранить текущий список в файл (добавить)");
+        System.out.println("9. Очистить список");
         System.out.println("0. Назад");
         System.out.print("\n> ");
     }
@@ -82,8 +84,7 @@ private void printMenuEntities() {
             }
             case "2" -> {
                 System.out.print("Размер списка: ");
-                // TODO: При вводе нецелого значения (например, abc) показать ошибку и повторить запрос размера.
-                int size = Integer.parseInt(scanner.nextLine());
+                int size = readInt();
                 ValidationResult result = model.generate(size, entity);
                 printValidationResult(result);
             }
@@ -111,9 +112,18 @@ private void printMenuEntities() {
             case "6" -> { // TODO 
                 System.out.println("Введите по какому параметру сортировать: ");
                 String sortStrategy = scanner.nextLine();
-//                model.sort(sortStrategy, entity);
+                // model.sort(sortStrategy, entity);
             }
-            //case "7" -> model.sortEven(entity);
+            case "7" -> {
+                model.sortEven(entity);
+            }
+            case "8" -> {
+                ValidationResult result = model.exportToFile(model.getItems(entity), entity);
+                printValidationResult(result);
+            }
+            case "9" -> {
+                model.clear(entity);
+            }
         }
     }
 
@@ -122,6 +132,18 @@ private void printMenuEntities() {
             System.out.println("Ошибки: ");
             for(String error : result.getErrors()) {
                 System.out.println(error + "; ");
+            }
+        }
+    }
+
+    private int readInt() {
+        while (true) {
+            System.out.println("Размер списка: ");
+            String line = scanner.nextLine();
+            try {
+                return Integer.parseInt(line.trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Ошбика: " + line + " - не целое число. Попробуйте снова.");
             }
         }
     }
