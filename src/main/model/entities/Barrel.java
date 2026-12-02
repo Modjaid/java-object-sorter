@@ -61,11 +61,7 @@ public final class Barrel implements Comparable<Barrel> {
 
     @Override
     public String toString() {
-        return "Barrel{" +
-                "volume=" + volume +
-                ", storedMaterial='" + storedMaterial + '\'' +
-                ", materialMadeOf='" + materialMadeOf + '\'' +
-                '}';
+        return volume + ";" + storedMaterial + ";" + materialMadeOf;
     }
 
     public static final class Builder {
