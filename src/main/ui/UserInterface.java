@@ -44,6 +44,7 @@ public class UserInterface {
     }
 
 private void printMenuEntities() {
+        System.out.println();
         System.out.println("Выберите сущность: ");
         System.out.println("1. Car");
         System.out.println("2. Student");
@@ -54,6 +55,7 @@ private void printMenuEntities() {
     }
 
     private void printCarMenu() {
+        System.out.println();
         System.out.println("Меню: ");
         System.out.println("1. Импортировать из файла");
         System.out.println("2. Сгенерировать");
@@ -71,14 +73,13 @@ private void printMenuEntities() {
     private void handleInput(String input, Entity entity) {
         switch (input) {
             case "1" -> {
-                System.out.println("Введите имя файла: ");
+                System.out.print("Введите имя файла: ");
                 if (!scanner.hasNextLine()) break;
                 String fileName = scanner.nextLine();
                 ValidationResult result = model.importFromFile(fileName, entity);
                 printValidationResult(result);
             }
             case "2" -> {
-                System.out.print("Размер списка: ");
                 int size = readInt();
                 ValidationResult result = model.generate(size, entity);
                 printValidationResult(result);
@@ -87,7 +88,7 @@ private void printMenuEntities() {
                 String line;
                 List<String> list = new ArrayList<>();
                 while (true) {
-                    System.out.println("Введите строку: ");
+                    System.out.print("Введите строку: ");
                     if (!scanner.hasNextLine()) break;
                     line = scanner.nextLine();
                     if (line.isBlank()) break;
@@ -104,7 +105,7 @@ private void printMenuEntities() {
             }
             case "5" -> model.sort(entity);
             case "6" -> {
-                System.out.println("Введите строку для поиска: ");
+                System.out.print("Введите строку для поиска: ");
                 if (!scanner.hasNextLine()) break;
                 String line = scanner.nextLine();
                 long result = model.getCount(line, entity);
@@ -122,7 +123,7 @@ private void printMenuEntities() {
     private void printValidationResult(ValidationResult result) {
         if (result.hasErrors()) {
             System.out.println("Ошибки: ");
-            for(String error : result.getErrors()) {
+            for (String error : result.getErrors()) {
                 System.out.println(error + "; ");
             }
         }
@@ -130,12 +131,12 @@ private void printMenuEntities() {
 
     private int readInt() {
         while (true) {
-            System.out.println("Размер списка: ");
+            System.out.print("Размер списка: ");
             String line = scanner.nextLine();
             try {
                 return Integer.parseInt(line.trim());
             } catch (NumberFormatException e) {
-                System.out.println("Ошбика: " + line + " - не целое число. Попробуйте снова.");
+                System.out.println("Ошибка: " + line + " - не целое число. Попробуйте снова.");
             }
         }
     }
