@@ -5,7 +5,6 @@ import main.model.parsers.BarrelParser;
 import main.model.processors.EntityProcessor;
 import main.model.randomGenerators.BarrelRandomGenerator;
 import main.model.validators.BarrelValidator;
-import org.w3c.dom.ls.LSOutput;
 
 import java.util.List;
 
