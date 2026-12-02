@@ -22,15 +22,9 @@ public class UserInterface {
         printMenuEntities();
             String input = scanner.nextLine();
             switch (input) {
-                case "1" -> {
-                    startMenu(Entity.CAR);
-                }
-                case "2" -> {
-                    startMenu(Entity.STUDENT);
-                }
-                case "3" -> {
-                    startMenu(Entity.BARREL);
-                }
+                case "1" -> startMenu(Entity.CAR);
+                case "2" -> startMenu(Entity.STUDENT);
+                case "3" -> startMenu(Entity.BARREL);
                 case "0" -> {
                     scanner.close();
                     return;
@@ -67,7 +61,7 @@ private void printMenuEntities() {
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
         System.out.println("5. Сортировать");
-        System.out.println("6. Найти количество вхожднений элеманта");
+        System.out.println("6. Найти количество вхождений элемента");
         System.out.println("7. Сортировать по чётным значениям");
         System.out.println("8. Сохранить текущий список в файл (добавить)");
         System.out.println("9. Очистить список");
@@ -109,9 +103,7 @@ private void printMenuEntities() {
                     System.out.println(obj);
                 }
             }
-            case "5" -> {
-                model.sort(entity);
-            }
+            case "5" -> model.sort(entity);
             case "6" -> {
                 System.out.println("Введите строку для поиска: ");
                 if (!scanner.hasNextLine()) break;
@@ -119,16 +111,12 @@ private void printMenuEntities() {
                 long result = model.getCount(line, entity);
                 System.out.println("Встречается " + result + " раз");
             }
-            case "7" -> {
-                model.sortEven(entity);
-            }
+            case "7" -> model.sortEven(entity);
             case "8" -> {
                 ValidationResult result = model.exportToFile(model.getItems(entity), entity);
                 printValidationResult(result);
             }
-            case "9" -> {
-                model.clear(entity);
-            }
+            case "9" -> model.clear(entity);
         }
     }
 
