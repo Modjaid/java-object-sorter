@@ -5,6 +5,7 @@ import main.model.parsers.BarrelParser;
 import main.model.processors.EntityProcessor;
 import main.model.randomGenerators.BarrelRandomGenerator;
 import main.model.validators.BarrelValidator;
+import org.w3c.dom.ls.LSOutput;
 
 import java.util.List;
 
@@ -16,15 +17,15 @@ public class SortEvenTest {
         barrelProcessor.importFromFile("barrels.csv");
 
         List<String> lines = barrelProcessor.getItemsAsStrings();
+        System.out.println("Оригинал:");
         for (String line : lines) {
             System.out.println(line);
         }
 
-        System.out.println();
         barrelProcessor.sortEven();
-
         lines = barrelProcessor.getItemsAsStrings();
 
+        System.out.println("\nСортировка sortEven:");
         for (String line : lines) {
             System.out.println(line);
         }
@@ -32,7 +33,7 @@ public class SortEvenTest {
         barrelProcessor.sort();
         lines = barrelProcessor.getItemsAsStrings();
 
-        System.out.println();
+        System.out.println("\nНатуральная сортировка");
         for (String line : lines) {
             System.out.println(line);
         }
