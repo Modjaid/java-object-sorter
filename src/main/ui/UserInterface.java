@@ -67,7 +67,7 @@ private void printMenuEntities() {
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
         System.out.println("5. Сортировать");
-        System.out.println("6. ");
+        System.out.println("6. Найти количество вхожднений элеманта");
         System.out.println("7. Сортировать по чётным значениям");
         System.out.println("8. Сохранить текущий список в файл (добавить)");
         System.out.println("9. Очистить список");
