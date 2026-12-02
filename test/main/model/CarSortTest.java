@@ -8,23 +8,24 @@ import main.model.validators.CarValidator;
 
 import java.util.List;
 
-public class SortTest {
+public class CarSortTest {
 
     public static void main(String[] args) {
         EntityProcessor<Car> carProcessor = new EntityProcessor<>(
                 new CarValidator(), new CarParser(), new CarRandomGenerator(), Car::getPower);
 
-        carProcessor.importFromFile("src/resources/cars.csv");
+        carProcessor.importFromFile("cars.csv");
         List<String> lines = carProcessor.getItemsAsStrings();
+
+        System.out.println("Оригинал:");
         for (String line : lines) {
             System.out.println(line);
         }
 
         carProcessor.sort();
-
-        System.out.println();
-
         lines = carProcessor.getItemsAsStrings();
+
+        System.out.println("\nОтсортированный список:");
         for (String line : lines) {
             System.out.println(line);
         }
