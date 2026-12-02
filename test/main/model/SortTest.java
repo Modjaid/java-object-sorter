@@ -12,7 +12,7 @@ public class SortTest {
 
     public static void main(String[] args) {
         EntityProcessor<Car> carProcessor = new EntityProcessor<>(
-                new CarValidator(), new CarParser(), new CarRandomGenerator());
+                new CarValidator(), new CarParser(), new CarRandomGenerator(), Car::getPower);
 
         carProcessor.importFromFile("src/resources/cars.csv");
         List<String> lines = carProcessor.getItemsAsStrings();

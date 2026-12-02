@@ -6,33 +6,31 @@ import main.model.results.ValidationResult;
 import main.model.sorting.MergeSort;
 import main.model.validators.Validator;
 
-import java.io.BufferedReader;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.lang.foreign.ValueLayout;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
+import java.util.function.ToDoubleFunction;
 
 public final class EntityProcessor<T extends Comparable<T>> {
     private final Validator validator;
     private final Parser<T> parser;
     private final RandomGenerator<T> generator;
+    private final ToDoubleFunction<T> evenSortField;
 
     private List<T> items = new ArrayList<>();
 
     public EntityProcessor(Validator validator,
                            Parser<T> parser,
-                           RandomGenerator<T> generator) {
+                           RandomGenerator<T> generator,
+                           ToDoubleFunction<T> evenSortField) {
         this.validator = validator;
         this.parser = parser;
         this.generator = generator;
+        this.evenSortField = evenSortField;
     }
 
     public ValidationResult importFromLines(List<String> lines) {
@@ -48,7 +46,7 @@ public final class EntityProcessor<T extends Comparable<T>> {
     public ValidationResult importFromFile(String fileName) {
         List<String> lines;
         try {
-            lines = Files.readAllLines(Path.of("src/main/resources/"+ fileName));
+            lines = Files.readAllLines(Path.of("src/resources/" + fileName));
         } catch (InvalidPathException | IOException e) {
             ValidationResult result = new ValidationResult();
             result.addError("Ошибка при чтении файла");
@@ -82,6 +80,26 @@ public final class EntityProcessor<T extends Comparable<T>> {
         items = sorted;
     }
 
+    public void sortEven() {
+        List<T> evenItems = new ArrayList<>();
+        for (T item : items) {
+            if (evenSortField.applyAsDouble(item) % 2 == 0) {
+                evenItems.add(item);
+            }
+        }
+
+        MergeSort.sort(evenItems, Comparator.comparingDouble(evenSortField));
+
+        List<T> result = new ArrayList<>(items);
+        int nextEven = 0;
+        for (int i = 0; i < result.size(); i++) {
+            if (evenSortField.applyAsDouble(result.get(i)) % 2 == 0) {
+                result.set(i, evenItems.get(nextEven++));
+            }
+        }
+        items = result;
+    }
+
     public ValidationResult generate(int size) {
         ValidationResult result = new ValidationResult();
         if (size < 0) {
@@ -102,23 +120,15 @@ public final class EntityProcessor<T extends Comparable<T>> {
     }
 
     // returns -1 if string is invalid
-    public int getCount(String element) {
+    public long getCount(String element) {
         // validate string
-        // if invalid return -1
-        // create object from string
-        // return number of occurrences of the object in items
-        return 0;
-    }
-
-    public ValidationResult exportToFile(List<String> data) {
-        ValidationResult result = new ValidationResult();
-        Path filePath = Path.of("src/export/export.csv");
-        // TODO надо ли парсить к изначальному виду, как в файлах.cvs?
-        try {
-            Files.write(filePath, data, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        } catch (IOException e) {
-            result.addError("Ошибка записи в файл: " + e.getMessage());
+        ValidationResult result = validator.validateLine(element);
+        if (result.hasErrors()) {
+        return -1;
         }
-        return result;
+        T object = parser.parseLine(element);
+        return items.parallelStream()
+                .filter(item -> item.equals(object))
+                .count();
     }
 }
