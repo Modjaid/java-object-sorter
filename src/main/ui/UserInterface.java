@@ -32,17 +32,18 @@ public class UserInterface {
                     startMenu(Entity.BARREL);
                 }
                 case "0" -> {
+                    scanner.close();
                     break;
                 }
             }
-            break;
+
         }
     }
 
     private void startMenu(Entity entity) {
         while (true) {
             printCarMenu();
-            // TODO: Обработать конец потока во всех местах чтения ввода, чтобы завершать сеанс без NoSuchElementException.
+            if (!scanner.hasNextLine()) break;
             String input = scanner.nextLine();
             if (input.equals("0")) break;
             handleInput(input, entity);
@@ -66,7 +67,7 @@ private void printMenuEntities() {
         System.out.println("3. Ввести вручную");
         System.out.println("4. Распечатать текущий список");
         System.out.println("5. Сортировать");
-        System.out.println("6. Сортировать по параментру");
+        System.out.println("6. ");
         System.out.println("7. Сортировать по чётным значениям");
         System.out.println("8. Сохранить текущий список в файл (добавить)");
         System.out.println("9. Очистить список");
@@ -78,6 +79,7 @@ private void printMenuEntities() {
         switch (input) {
             case "1" -> {
                 System.out.println("Введите имя файла: ");
+                if (!scanner.hasNextLine()) break;
                 String fileName = scanner.nextLine();
                 ValidationResult result = model.importFromFile(fileName, entity);
                 printValidationResult(result);
@@ -92,9 +94,10 @@ private void printMenuEntities() {
                 String line;
                 List<String> list = new ArrayList<>();
                 while (true) {
-                    System.out.println("Введите строку (0 - Выход): ");
+                    System.out.println("Введите строку: ");
+                    if (!scanner.hasNextLine()) break;
                     line = scanner.nextLine();
-                    if ("0".equals(line)) break;
+                    if (line.isBlank()) break;
                     list.add(line);
                 }
                 ValidationResult result = model.importFromLines(list, entity);
@@ -109,10 +112,12 @@ private void printMenuEntities() {
             case "5" -> {
                 model.sort(entity);
             }
-            case "6" -> { // TODO 
-                System.out.println("Введите по какому параметру сортировать: ");
-                String sortStrategy = scanner.nextLine();
-                // model.sort(sortStrategy, entity);
+            case "6" -> {
+                System.out.println("Введите строку для поиска: ");
+                if (!scanner.hasNextLine()) break;
+                String line = scanner.nextLine();
+                long result = model.getCount(line, entity);
+                System.out.println("Встречается " + result + " раз");
             }
             case "7" -> {
                 model.sortEven(entity);
