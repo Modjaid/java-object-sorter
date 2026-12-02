@@ -58,11 +58,7 @@ public final class Car implements Comparable<Car> {
 
     @Override
     public String toString() {
-        return "Car{" +
-                "model='" + model + '\'' +
-                ", power=" + power +
-                ", yearOfProduction=" + yearOfProduction +
-                '}';
+        return model + ";" + power + ";" + yearOfProduction;
     }
 
     public static final class Builder {

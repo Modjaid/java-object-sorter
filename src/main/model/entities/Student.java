@@ -58,11 +58,7 @@ public final class Student implements Comparable<Student> {
 
     @Override
     public String toString() {
-        return "Student{" +
-                "recordBookNumber=" + recordBookNumber +
-                ", groupNumber=" + groupNumber +
-                ", averageScore=" + averageScore +
-                '}';
+        return recordBookNumber + ";" + groupNumber + ";" + averageScore;
     }
 
     public static final class Builder {
